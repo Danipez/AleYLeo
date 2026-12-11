@@ -1,0 +1,22 @@
+package cl.aleyleo.navigation
+object Routes {
+ const val GESTION_PRODUCTOS = "gestion/productos"
+ const val PRODUCTO_NUEVO = "gestion/productos/nuevo"
+ const val PRODUCTO_EDITAR = "gestion/productos/editar/{id}"
+ const val PRODUCTO_QR = "gestion/productos/qr/{id}"
+ const val GESTION = "gestion"
+ const val GESTION_DETALLE = "gestion/pedido/{id}"
+ const val LOGIN = "login"
+ const val REGISTRO = "registro"
+ const val INICIO = "inicio"
+ const val CATALOGO = "catalogo"
+ const val FAVORITOS = "favoritos"
+ const val CARRO = "carro"
+ const val SOLICITUD = "solicitud"
+ const val PEDIDOS = "pedidos"
+ const val PERFIL = "perfil"
+ const val QR = "qr"
+ const val DETALLE = "detalle/{id}"
+ const val CONFIRMACION = "confirmacion/{id}"
+ const val PEDIDO = "pedido/{id}"
+}

@@ -1,0 +1,25 @@
+**/build/
+**/.gradle/
+**/.gradle-local/
+**/.idea/
+**/.kotlin/
+**/local.properties
+**/*.iml
+**/datos/
+logs/
+firma/
+*.jks
+*.keystore
+firma.properties
+configuracion/conexion.bat
+.env
+.env.*
+*.log
+*.pid
+Thumbs.db
+.DS_Store
+entregables/*
+!entregables/AleYLeo-1.0.0-release.apk
+!entregables/Video Ale y Leo.mp4
+!entregables/SHA256.txt
+

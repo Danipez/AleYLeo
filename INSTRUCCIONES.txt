@@ -1,0 +1,66 @@
+ALE Y LEO 1.0.0
+
+CONTENIDO
+AleYLeoAndroid: código fuente Kotlin, interfaz Compose, Room y Retrofit.
+AleYLeoBackend: código fuente Java, API Spring Boot y persistencia MySQL.
+entregables: APK release firmado y video de demostración Video Ale y Leo.mp4.
+sql/crear_base.sql: creación inicial de la base y la cuenta local de la aplicación.
+pruebas/verificar_api.py: comprobaciones opcionales de la API.
+FOTOGRAFIAS.md: créditos de las fotografías referenciales.
+
+REQUISITOS
+Java 21, MySQL Server 8.4 y Android Studio con SDK 36.
+Android mínimo de la app: Android 8, API 26.
+Gradle necesita acceso a internet la primera vez para descargar dependencias.
+
+INICIAR EL SERVIDOR EN WINDOWS
+1. Inicia tu servicio MySQL.
+2. Ejecuta sql/crear_base.sql desde Workbench con una cuenta que pueda crear bases y usuarios.
+3. Copia configuracion/conexion.ejemplo.bat como configuracion/conexion.bat.
+4. Ajusta JAVA_HOME a tu instalación de Java 21 y revisa las credenciales locales.
+5. Ejecuta Iniciar tienda.bat. Si falta el JAR, compila el backend desde sus fuentes.
+6. Comprueba http://localhost:8080/api/salud.
+Para detener Java ejecuta Detener tienda.bat. MySQL permanece encendido.
+Los archivos de configuración local y logs quedan fuera del repositorio.
+
+ABRIR EN ANDROID STUDIO
+Abre la carpeta AleYLeoAndroid, que contiene settings.gradle.kts.
+Selecciona JDK 21 para Gradle, sincroniza, elige un dispositivo y ejecuta app.
+También puedes instalar directamente entregables/AleYLeo-1.0.0-release.apk.
+Para generar otra versión release debes configurar una firma propia o usar el respaldo privado original.
+Las claves de firma no forman parte del repositorio.
+
+CONECTAR LA APP
+Desde el login abre Conexión con la tienda y pulsa Guardar y conectar.
+Emulador: http://10.0.2.2:8080/
+Teléfono físico: http://IP_DEL_COMPUTADOR:8080/ en una red que permita acceder al servidor.
+El puerto 8080 corresponde a la API. MySQL usa el puerto 3306.
+El servidor y MySQL deben estar encendidos para registro, login, envío y administración.
+
+DATOS DE DEMOSTRACIÓN
+Cuenta inicial de propietaria: propietaria@aleyleo.local
+Contraseña de demostración: Artesania2026!
+El cliente se crea desde Registro.
+Las credenciales incluidas en el código y el script SQL son ficticias para ejecución local.
+No se incluyen datos de una base en uso, claves privadas ni la configuración particular del computador.
+
+FUNCIONAMIENTO
+Room conserva favoritos, carro y copias de consulta por dispositivo.
+MySQL centraliza cuentas, catálogo, stock, solicitudes y su detalle histórico.
+La versión actual utiliza HTTP local y autenticación HTTP Basic, con hashes BCrypt en el servidor.
+Para publicación fuera de la red local se debe configurar HTTPS y credenciales propias.
+La solicitud no ejecuta pagos bancarios.
+
+COMPROBACIONES OPCIONALES
+Android: desde AleYLeoAndroid, gradlew.bat testDebugUnitTest
+Backend: desde AleYLeoBackend, gradlew.bat test
+API con servidor iniciado: python pruebas/verificar_api.py http://localhost:8080
+El script de API crea cuentas, productos y solicitudes ficticios para realizar sus comprobaciones.
+
+PUBLICAR EN GITHUB
+Sube el contenido de esta carpeta, conservando su estructura y el archivo .gitignore.
+El ZIP es una copia transportable. Para consultar el código en GitHub deben publicarse los archivos descomprimidos.
+El APK y el video son los únicos binarios de entrega incluidos, además de los wrappers necesarios de Gradle.
+
+
+El video mide aproximadamente 45 MB. Para incluirlo en el repositorio usa Git o GitHub Desktop, ya que supera el límite de carga por archivo del navegador.
